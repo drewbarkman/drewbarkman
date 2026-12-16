@@ -1,0 +1,11 @@
+---
+title: "Hate Speech Detection with Machine Learning"
+date: 12-08-2026
+tags: ["python", "sklearn"]
+image:
+    url: "../images/placeholder.png"
+    alt: "stand-in"
+links: 
+    report: "../../../Hate_Speech_Detection.pdf"
+    github: https://github.com/granthohol/stat-451-hate-speech
+---

@@ -6,6 +6,6 @@ image:
     url: "../images/transit_access.png"
     alt: "thumbnail of transit access map"
 links: 
-    analysis: https://drewbarkman.github.io/ev-analysis/
+    report: https://drewbarkman.github.io/ev-analysis/
     github: https://github.com/drewbarkman/ev-analysis
 ---

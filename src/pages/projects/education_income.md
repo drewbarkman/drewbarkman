@@ -6,6 +6,6 @@ image:
     url: "../images/placeholder.png"
     alt: "stand-in"
 links: 
-    analysis: https://drewbarkman.github.io/wisconsin-educational-attainment/
+    report: https://drewbarkman.github.io/wisconsin-educational-attainment/
     github: https://github.com/drewbarkman/wisconsin-educational-attainment
 ---
