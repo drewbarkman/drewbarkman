@@ -3,8 +3,8 @@ title: "Evaluating Electric Vehicle Charging Deserts Along U.S. Interstates"
 date: 05-01-2026
 tags: ["python", "geopandas", "networkx"]
 image:
-    url: "../images/transit_access.png"
-    alt: "thumbnail of transit access map"
+    url: "ev_analysis.png"
+    alt: "Map showing recommended locations for EV chargers along U.S. interstates."
 links: 
     report: https://drewbarkman.github.io/ev-analysis/
     github: https://github.com/drewbarkman/ev-analysis

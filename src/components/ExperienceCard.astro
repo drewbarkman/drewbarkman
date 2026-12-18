@@ -1,0 +1,25 @@
+---
+const { companyName } = Astro.props;
+const allJobs = Object.values(import.meta.glob('../pages/resume_cards/*.md', { eager: true }));
+const job:any = allJobs.find((project:any) => (project.frontmatter.company === companyName));
+const bulletPoints: [string, string][] = job && job.frontmatter && job.frontmatter.description
+    ? Object.entries(job.frontmatter.description as Record<string, string>)
+    : [];
+---
+
+<div class="card">
+    <div class="info">
+        <div><b>{job.frontmatter.job_title}</b></div>
+        <!-- <div>{job.frontmatter.company} | {job.frontmatter.start_month} - {job.frontmatter.end_month}</div> -->
+         <div><b>{job.frontmatter.company}</b></div>
+        <div>{job.frontmatter.start_month} - {job.frontmatter.end_month}</div>
+        <div>{job.frontmatter.location} ({job.frontmatter.location_type}) </div>
+        {bulletPoints.length > 0 && (
+            <ul class="bullets">
+                {bulletPoints.map(([, bulletDesc]) => (
+                    <li>{bulletDesc}</li>
+                ))}
+            </ul>
+        )}
+    </div>
+</div>

@@ -1,6 +1,6 @@
 ---
-// import placeholder from "../images/placeholder.png";
-// import { Image } from 'astro:assets';
+import placeholder from "../images/placeholder.png";
+import { Image } from 'astro:assets';
 
 const { projectName } = Astro.props;
 const allProjects = Object.values(import.meta.glob('../pages/projects/*.md', { eager: true }));
@@ -9,23 +9,27 @@ const linkEntries: [string, string][] = project && project.frontmatter && projec
     ? Object.entries(project.frontmatter.links as Record<string, string>)
     : [];
 
-// old image code: might use in future
-// const allImg:any = Object.values(import.meta.glob('../images/*.png', { eager: true }));
-// let img = placeholder;
+// Load every image in src/images. With `import: 'default'`, each value is the
+// ImageMetadata object that <Image> needs (Astro hashes/optimizes it at build).
+const images = import.meta.glob<ImageMetadata>(
+    '../images/projects/*.{png,jpg,jpeg,webp,avif,gif}',
+    { eager: true, import: 'default' }
+);
 
-// if (project.frontmatter.img) {
-//     const found = allImg.find((imgModule: any) => 
-//         imgModule.default.src === project.frontmatter.img.url
-//     );
-//     if (found) img = (found as any);
-// }
+// Match on file name only, so the frontmatter path can be written however you like
+// (e.g. "../images/divvy.png", "divvy.png", "/src/images/divvy.png").
+const baseName = (p?: string) => p?.split(/[\\/]/).pop();
+const wanted = baseName(project?.frontmatter?.image?.url);
+const match = Object.entries(images).find(([path]) => baseName(path) === wanted);
 
-// <!-- <div class="img">
-//     <Image src={img} alt={project.frontmatter.image.alt} class="project_img" width="220"/>
-// </div> -->
+const img: ImageMetadata = match ? match[1] : placeholder;
+const imgAlt: string = project?.frontmatter?.image?.alt ?? project?.frontmatter?.title ?? '';
 ---
 
 <div class="card">
+    <div class="img">
+        <Image src={img} alt={imgAlt} class="project_img" width={220} densities={[1.5, 2]}/>
+    </div>
     <div class="info">
         <div><b>{project.frontmatter.title}</b></div>
         <div>date: {project.frontmatter.date}</div>
@@ -34,6 +38,7 @@ const linkEntries: [string, string][] = project && project.frontmatter && projec
             links:
             {linkEntries.length > 0 && linkEntries.map(([label, url], i) => (
                 <span class="link-item">
+                    <span> </span>
                     <a href={url} class="project-card-link" target="_blank" rel="noopener noreferrer">{label}</a>{i < linkEntries.length - 1 ? ', ' : ''}
                 </span>
             ))}

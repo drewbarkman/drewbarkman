@@ -89,6 +89,12 @@ a:focus {
   display: flex;
   justify-content: start;
   gap: 8px;
+
+  /* gap: 1rem; */
+}
+
+.project_cards .info > div:first-child {
+  margin-top: -0.35em;
 }
 
 .about {
@@ -100,6 +106,29 @@ a:focus {
   display: inline;
 }
 
+.img {
+    flex: 0 0 auto;
+}
+.project_img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+.bullets {
+  margin: 0;
+  padding-left: 1.5rem;
+  margin-bottom: 16px;
+}
+
+.bullets2 {
+  margin: 0;
+  padding-left: 1.5rem;
+}
+
+h3 {
+  margin-top: 36px;
+}
 @media screen and (min-width: 677px) {
     body {
         display: flex;
@@ -108,5 +137,23 @@ a:focus {
 
     header {
         flex: 1;
+    }
+}
+
+@media screen and (max-width: 676px) {
+    .card {
+        flex-direction: column;
+        margin-bottom: 16px;
+        max-width: 85%;
+    }
+
+    .info > div:first-child {
+        margin-top: 0;
+    }
+
+    .project_img {
+        width: 75%;
+        /* max-height: 300px;
+        max-height: 200px; */
     }
 }

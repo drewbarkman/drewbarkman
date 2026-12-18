@@ -1,0 +1,23 @@
+---
+const { education } = Astro.props;
+const allEdu = Object.values(import.meta.glob('../pages/resume_cards/*.md', { eager: true }));
+const edu:any = allEdu.find((project:any) => (project.frontmatter.school === education));
+// const bulletPoints: [string, string][] = job && job.frontmatter && job.frontmatter.description
+//     ? Object.entries(job.frontmatter.description as Record<string, string>)
+//     : [];
+---
+
+<div class="card">
+    <div class="info">
+        <div><b>{edu.frontmatter.school}</b></div>
+         <div><b>{edu.frontmatter.degree}</b></div>
+        <div>{edu.frontmatter.start_month} - {edu.frontmatter.end_month}</div>
+        <div>{edu.frontmatter.location}</div>
+        <ul class="bullets2">
+            <li><i>GPA:</i> {edu.frontmatter.gpa}</li>
+            <li><i>Certificate:</i> {edu.frontmatter.certificates}</li>
+            <li><i>Awards and Scholarships:</i> {edu.frontmatter.awards}</li>
+            <li><i>Relevant Coursework:</i> {edu.frontmatter.coursework}</li>
+        </ul>
+    </div>
+</div>

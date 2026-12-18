@@ -1,11 +1,29 @@
 ---
-import ResumeCard from "../components/ResumeCard.astro";
+import ExperienceCard from "../components/ExperienceCard.astro";
+import EducationCard from "../components/EducationCard.astro";
 import SiteLayout from "../layouts/SiteLayout.astro"
 ---
 
 <SiteLayout pageTitle="resume">
 	<!-- <Image src={profilePic} alt="headshot of drew barkman" width={300} densities={[1.5, 2]}></Image> -->
-	<p>
-		<ResumeCard companyName = "Hennepin County Public Works"></ResumeCard>
-	</p>
+     <h3>skills</h3>
+     <div class='card'>
+        <div class="info">
+            <div><b>Programming:</b> Python, R, SQL, HTML, CSS, JavaScript</div>
+            <div><b>GIS:</b> ArcGIS (Pro, Online, Enterprise, Experience Builder, StoryMaps, ArcPy), QGIS, ENVI, ICON, ATOM</div>
+            <div><b>Tools:</b> PowerBI, Tableau, Microsoft Excel, Adobe Illustrator, Adobe Lightroom, BigQuery, Git, Hex, Google Suite, Microsoft Office</div>
+        </div>
+     </div>
+     <h3>education</h3>
+     <div>
+        <EducationCard education = "University of Wisconsin – Madison"></EducationCard>
+     </div>
+    <h3>experience</h3>
+	<div>
+		<ExperienceCard companyName = "Hennepin County Public Works"></ExperienceCard>
+        <ExperienceCard companyName = "College of Letters & Science Information Technology Services"></ExperienceCard>
+        <ExperienceCard companyName = "Nelson Institute of Environmental Sciences"></ExperienceCard>
+        <ExperienceCard companyName = "Forestry Data Network"></ExperienceCard>
+        <ExperienceCard companyName = "TakeAction Minnesota"></ExperienceCard>
+    </div>
 </SiteLayout>
