@@ -5,8 +5,8 @@
 const { projectName } = Astro.props;
 const allProjects = Object.values(import.meta.glob('../pages/projects/*.md', { eager: true }));
 const project:any = allProjects.find((project:any) => (project.frontmatter.title === projectName));
-const linkEntries = project && project.frontmatter && project.frontmatter.links
-    ? Object.entries(project.frontmatter.links)
+const linkEntries: [string, string][] = project && project.frontmatter && project.frontmatter.links
+    ? Object.entries(project.frontmatter.links as Record<string, string>)
     : [];
 
 // old image code: might use in future
@@ -33,7 +33,7 @@ const linkEntries = project && project.frontmatter && project.frontmatter.links
         <div>
             links:
             {linkEntries.length > 0 && linkEntries.map(([label, url], i) => (
-                <span class="link-item" key={label}>
+                <span class="link-item">
                     <a href={url} class="project-card-link" target="_blank" rel="noopener noreferrer">{label}</a>{i < linkEntries.length - 1 ? ', ' : ''}
                 </span>
             ))}
