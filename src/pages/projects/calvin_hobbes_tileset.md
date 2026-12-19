@@ -6,5 +6,5 @@ image:
     url: "calvin_hobbes.png"
     alt: "Map of Madison with the Calvin and Hobbes tileset."
 links: 
-    coming soon: https://www.drewbarkman.com
+    website: /calvinhobbes/index.html
 ---

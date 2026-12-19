@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width">
+            <title></title>
+
+        <!--custom stylesheet-->
+        <link rel="stylesheet" href="css/style.css">
+        <!--external stylesheets-->
+        <link rel="stylesheet" href="lib/scrollmap.css">
+
+        <!-- <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> -->
+        <!-- <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">  -->
+
+    </head>
+
+    <body>
+        <div class="content">
+             <!--title block, background image is title image-->
+            <div class="row" style="background-image:url(assets/calvinandhobbes_header2.png); background-size:center;">
+                <div class="center title">
+                    <!--title text-->
+                    <h1 class="ch">Calvin and Hobbes Tileset</h1>
+                    <!--subtitle or author-->
+                    <p class="author ch">Drew Barkman</p>
+                </div>
+            </div>
+            <!--text content block-->
+            <div class="row">
+                <div class="center">
+                    <p>
+                        This explainer describes a web map based on the classic Calvin and Hobbes comic strip, created by Bill Watterson. 
+                        The strip ran from 1985 to 1995, and featured 6-year old Calvin and his stuffed tiger, Hobbes.
+                        To everyone else, Hobbes is just a stuffed tiger, but for Calvin, Hobbes is a living being and his best friend.
+                    </p>
+                </div>
+            </div>
+            <!--side by side text and image-->
+            <div class="row">
+                <div class="left">
+                    <img class="fit" src="assets/calvin_and_hobbes_inspo.png">
+                </div>
+                <div class="right">
+                    <p class="vert-center">
+                        The map is inspired by the artist's soft color palette and minimal design, along with their signature colors: Calvin's red and yellow, and Hobbes's orange and black. 
+                    </p>
+                </div>
+            </div>
+
+            <!--background images with text scrolling over them (sidecar)-->
+            <div class="scroll-container">    
+                <!--background images-->
+                <div class="background-item">
+                    <img src="assets/ch_background1.png" data-slide="1" class="fill">
+                    <img src="assets/ch_background2.png" data-slide="2" class="fill hidden">
+                    <img src="assets/ch_background3.png" data-slide="3" class="fill hidden">
+                    <img src="assets/ch_background4.png" data-slide="4" class="fill hidden">
+                </div>
+                <!--foreground text blocks-->
+                <div class="foreground-item">
+                    <div class="row">
+                        <div class="center background-transparent rounded">
+                            <p class="no-margin">The tileset is minimal, utilizing a white background like the comic.</p>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="center background-transparent rounded">
+                            <p class="no-margin">Devil's Lake State Park shows off the jade green used in some of the comic's illustrations.</p>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="center background-transparent rounded">
+                            <p class="no-margin">Minneapolis shows off the orange roads and black labels, like Hobbes's stripes. The font used for streets mimics the handwriting in the comic.</p>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="center background-transparent rounded">
+                            <p class="no-margin">New York City shows the red and yellow administrative boundaries, similar to Calvin's iconic shirt and hair. The font used for administrative boundaries and city labels is the same as the comic's logo.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="center-wide">
+                    <!-- Slideshow container -->
+                    <div class="slideshow-container">
+                        <!--slideshow content goes here-->
+                        <div class="slide">
+                            <img src="assets/ch_slide1.png">
+                            <p class="caption">A zoomed-out view of the Calvin and Hobbes style.</p>
+                        </div>
+                        <div class="slide">
+                            <img src="assets/ch_slide2.png">
+                            <p class="caption">A mid-scale view centered on southern Wisconsin.</p>
+                        </div>
+                        <div class="slide">
+                            <img src="assets/ch_slide3.png">
+                            <p class="caption">A large-scale view of the Madison region.</p>
+                        </div>
+                        <div class="slide">
+                            <img src="assets/ch_slide4.png">
+                            <p class="caption">Downtown Madison.</p>
+                        </div>
+                        <!-- Next and previous buttons -->
+                        <a class="prev">&#10094;</a>
+                        <a class="next">&#10095;</a>
+
+                        <!-- The dots/circles -->
+                        <div class="slideshow-dots">
+                            <span class="dot" id="1"></span>
+                            <span class="dot" id="2"></span>
+                            <span class="dot" id="3"></span>
+                            <span class="dot" id="4"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="center-wide">
+                    <p>You can view the entire map here:</p>
+                    <iframe width='100%' height='500px' src="https://api.mapbox.com/styles/v1/djbarkman/cmw9idt8r002c01s41cxickmb.html?title=false&access_token=pk.eyJ1IjoiZGpiYXJrbWFuIiwiYSI6ImNtZTFsMWo5MjBmbmgycm9iN2hkdDQ3c2cifQ.87IgvJ9A9xskBYn1GtFg-A&zoomwheel=false#10/41.8781/-87.6298" title="CalvinAndHobbes" style="border:none;"></iframe>
+                </div>
+            </div>
+
+            <!--credits-->
+            <div class="row no-margin">
+                <div class="center">
+                    <div class="credits">
+                        <p><b>Credits:</b></p>
+                        <p>Comic created by Bill Watterson</p>
+                        <p>Map created with <a href="https://www.mapbox.com/mapbox-studio">Mapbox Studio</a></p>
+                        <p>Data from <a href="https://www.openstreetmap.org/#map=14/43.07673/-89.39610">OpenStreetMap</a></p>
+                        <p>Fonts from <a href="https://www.dafont.com/calvin-and-hobbes.charmap?f=0">Dafont</a> and this <a href="https://www.reddit.com/r/okbuddyrosalyn/s/s4YsFUjeHA">awesome redditor</a>.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <!--external scripts-->
+        <script type="text/javascript" src="lib/scrollmap.js"></script>
+    </body>
+</html>
